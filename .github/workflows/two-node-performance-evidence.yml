@@ -62,11 +62,3 @@ jobs:
           else
             echo 'No completed evidence summary was produced.' >> "${GITHUB_STEP_SUMMARY}"
           fi
-      - name: Upload evidence artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: two-host-deployment-diagnostic
-          path: two-host-deployment-diagnostic
-          if-no-files-found: warn
-          retention-days: 90
