@@ -142,13 +142,6 @@ jobs:
             args+=(--source-commit "${commit}")
           fi
           bash "$GITHUB_WORKSPACE/release-tools/scripts/verify-release-contract.sh" "${args[@]}"
-      - name: Archive version-bound release evidence
-        if: steps.release_metadata.outputs.evidence_required == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: chirps-${{ steps.release_metadata.outputs.version }}-release-evidence-${{ steps.release_metadata.outputs.commit }}
-          path: ${{ runner.temp }}/chirps-${{ steps.release_metadata.outputs.version }}-release-evidence
-          if-no-files-found: error
       - name: Check formatting
         run: cargo fmt --all -- --check
         working-directory: source
